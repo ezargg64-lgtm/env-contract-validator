@@ -2,10 +2,20 @@ use std::process::Command;
 
 fn run(env: &str, gitignore: &str) -> (bool, String) {
     let out = Command::new(env!("CARGO_BIN_EXE_envcheck"))
-        .args(["--env", env, "--schema", "examples/.env.schema", "--gitignore", gitignore])
+        .args([
+            "--env",
+            env,
+            "--schema",
+            "examples/.env.schema",
+            "--gitignore",
+            gitignore,
+        ])
         .output()
         .expect("run envcheck");
-    (out.status.success(), String::from_utf8_lossy(&out.stdout).into_owned())
+    (
+        out.status.success(),
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+    )
 }
 
 #[test]
@@ -33,5 +43,8 @@ fn bad_env_fails_and_masks_secret() {
     assert!(stdout.contains("DATABASE_URL"), "{stdout}");
     assert!(stdout.contains("PORT"), "{stdout}");
     assert!(stdout.contains("API_KEY"), "{stdout}");
-    assert!(!stdout.contains("1234567890abcdef"), "secret leaked:\n{stdout}");
+    assert!(
+        !stdout.contains("1234567890abcdef"),
+        "secret leaked:\n{stdout}"
+    );
 }
