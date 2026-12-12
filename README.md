@@ -35,7 +35,7 @@ envcheck
 Broken env? You get one line per problem and a non-zero exit code:
 
 ```console
-$ envcheck --env examples/.env.bad --schema examples/.env.schema
+$ envcheck   # with a broken .env
 ERROR  DATABASE_URL: url: not a valid URL (expected scheme://host[:port][/path])
 ERROR  PORT: port: not a valid port (1-65535)
 ERROR  DEBUG: bool: not a boolean (true/false/1/0/yes/no)
