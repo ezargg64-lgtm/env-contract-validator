@@ -10,7 +10,7 @@ crash jam 2 pagi gara-gara `PORT=banana`. Satu binary, nol dependensi.**
 [![CI](https://github.com/ezargg64-lgtm/env-contract-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/ezargg64-lgtm/env-contract-validator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-24B3A7.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-zero--dependency-0E4440.svg)](Cargo.toml)
-[![Version](https://img.shields.io/badge/version-0.2.0-F2AA31.svg)](Cargo.toml)
+[![Version](https://img.shields.io/badge/version-0.2.1-F2AA31.svg)](Cargo.toml)
 
 </div>
 
@@ -68,8 +68,8 @@ git clone https://github.com/ezargg64-lgtm/env-contract-validator
 node env-contract-validator/npm/bin/envcheck.js --help
 ```
 
-Jalur unduhnya aktif setelah tag release pertama dibuat; sampai saat
-itu, Cargo adalah cara install yang terverifikasi.
+Binary release tersedia di [GitHub Releases](https://github.com/ezargg64-lgtm/env-contract-validator/releases)
+beserta `SHA256SUMS`; jalur unduh wrapper sudah aktif dan terverifikasi.
 
 ### Dari source
 

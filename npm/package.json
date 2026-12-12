@@ -1,6 +1,6 @@
 {
   "name": "envcheck",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Validate a .env file against a .env.schema contract. Downloads the native binary from GitHub Releases.",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/ezargg64-lgtm/env-contract-validator" },
