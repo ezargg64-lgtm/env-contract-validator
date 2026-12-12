@@ -50,14 +50,27 @@ FAIL   3 error(s), 1 warning(s)
 - **Unknown variables** not present in the schema (warning)
 - **Duplicate definitions** (warning, last value wins)
 - **Secret-commit risk**: a value that looks like a real API key / token /
-  password in an env file that `.gitignore` does **not** cover is an error.
-  Secrets are always masked in output (`sk****ef`), never printed in full.
-  Placeholders like `your-api-key-here` or `changeme` are ignored.
+  password (including a password embedded in a URL like
+  `postgres://user:pass@host`) in an env file that `.gitignore` does
+  **not** cover is an error. Inside a git repository, git itself decides
+  (`git check-ignore` / `git ls-files`), so `!` negations are honoured and
+  a **tracked** env file is an error even if `.gitignore` matches it;
+  outside a repository an ordered pattern parser (last match wins,
+  subdirectory patterns like `config/.env` / `config/`) is the fallback.
+  Secrets are masked in output (`sk****`, at most 2 leading characters),
+  never printed in full — including in parse errors.
+- **Placeholders**: exact placeholder values (`changeme`, `TODO`, `null`,
+  `undefined`, `your-api-key-here`, …) do not satisfy a required variable.
+  Placeholder matching is exact, never substring, so a real key that merely
+  contains `test` or `EXAMPLE` is still detected as a secret.
+- **Malformed lines are errors** (missing `=`, invalid key, unterminated
+  quote, garbage after a closing quote), reported with line numbers.
 
 ## Schema format
 
 One variable per line: `KEY=type:required` or `KEY=type:optional`
-(no suffix = required). `#` starts a comment.
+(no suffix = required). `#` starts a comment, including inline:
+`PORT=port:required # komentar`. Duplicate keys are rejected.
 
 ## Usage
 
@@ -65,9 +78,12 @@ One variable per line: `KEY=type:required` or `KEY=type:optional`
 envcheck [--env <path>] [--schema <path>] [--gitignore <path>]
 ```
 
-Defaults: `.env`, `.env.schema`, and `.gitignore` next to the env file.
-Exit codes: `0` valid, `1` validation errors, `2` usage/IO error —
-drop it into CI or a pre-commit hook as-is.
+Defaults: `.env`, `.env.schema`, and the nearest `.gitignore` at or above
+the env file (fallback only — inside a git repo git decides, see above).
+`--flag=<path>` form is supported; repeating a flag is an error.
+Input files are capped at 1 MiB and printed findings at 100 lines
+(the rest are summarized). Exit codes: `0` valid, `1` validation errors,
+`2` usage/IO error — drop it into CI or a pre-commit hook as-is.
 
 ## Kenapa? (Why)
 
