@@ -1,0 +1,11 @@
+{
+  "name": "envcheck",
+  "version": "0.2.0",
+  "description": "Validate a .env file against a .env.schema contract. Downloads the native binary from GitHub Releases.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/ezargg64-lgtm/env-contract-validator" },
+  "bin": { "envcheck": "bin/envcheck.js" },
+  "files": ["bin/envcheck.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["env", "dotenv", "validator", "schema", "secret", "cli"]
+}

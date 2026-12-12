@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 502" role="img" aria-label="Demo terminal envcheck">
+  <rect width="920" height="502" rx="16" fill="#0A0A0B"/>
+  <circle cx="34" cy="34" r="8" fill="#F2AA31"/><circle cx="62" cy="34" r="8" fill="#24B3A7"/><circle cx="90" cy="34" r="8" fill="#7CB3AE"/>
+  <text x="460" y="40" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#7CB3AE">envcheck</text>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18">
+    <text x="36" y="92" fill="#F2AA31">$</text><text x="62" y="92" fill="#FFFFFF">envcheck</text>
+    <text x="36" y="124" fill="#24B3A7">OK     .env matches .env.schema (0 warning(s))</text>
+    <text x="36" y="176" fill="#7CB3AE"># .env rusak: port salah, secret di URL, variabel asing</text>
+    <text x="36" y="216" fill="#F2AA31">$</text><text x="62" y="216" fill="#FFFFFF">envcheck</text>
+    <text x="36" y="248" fill="#F28B82">ERROR  PORT: port: not a valid port (1-65535)</text>
+    <text x="36" y="280" fill="#F28B82">ERROR  DEBUG: bool: not a boolean (true/false/1/0/yes/no)</text>
+    <text x="36" y="312" fill="#F28B82">ERROR  API_KEY: missing required variable (string)</text>
+    <text x="36" y="344" fill="#F2AA31">WARN   EXTRA_THING: not in schema (unknown variable)</text>
+    <text x="36" y="376" fill="#F28B82">ERROR  DATABASE_URL: looks like a real secret (po****) but .env is</text>
+    <text x="36" y="408" fill="#F28B82">       not covered by .gitignore — risk of committing it</text>
+    <text x="36" y="440" fill="#F28B82">FAIL   4 error(s), 1 warning(s)</text>
+  </g>
+</svg>
