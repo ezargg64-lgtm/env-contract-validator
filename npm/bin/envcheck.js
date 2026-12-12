@@ -55,7 +55,7 @@ async function ensureBinary() {
   fs.mkdirSync(cacheDir, { recursive: true });
   const tmp = path.join(cacheDir, asset);
   fs.writeFileSync(tmp, archive);
-  const untar = spawnSync("tar", ["-xzf", tmp, "-C", cacheDir], { stdio: "inherit" });
+  const untar = spawnSync("tar", ["-xzf", tmp, "--no-same-owner", "-C", cacheDir], { stdio: "inherit" });
   fs.rmSync(tmp, { force: true });
   if (untar.status !== 0 || !fs.existsSync(binary)) fail("failed to extract binary archive");
   fs.chmodSync(binary, 0o755);
