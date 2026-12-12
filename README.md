@@ -59,9 +59,12 @@ cargo install --git https://github.com/ezargg64-lgtm/env-contract-validator
 ### npx (wrapper Node)
 
 Wrapper di [`npm/`](npm/) mengunduh binary native dari GitHub Releases,
-memverifikasi checksum SHA-256-nya, lalu menjalankannya. Paketnya
-**belum terpublish ke registry npm**, jadi untuk sekarang jalankan dari
-clone repo:
+memverifikasi checksum SHA-256-nya, lalu menjalankannya. Nama paket npm-nya
+**`envguard`** (nama `envcheck` di npm sudah dipakai paket lain), sedangkan
+nama binary/perintahnya tetap `envcheck`. Paketnya **belum terpublish ke
+registry npm**, jadi untuk sekarang jalankan dari clone repo; setelah
+terpublish perintahnya `npx envguard` (install global: `npm i -g envguard`,
+lalu perintahnya tetap `envcheck`):
 
 ```sh
 git clone https://github.com/ezargg64-lgtm/env-contract-validator
